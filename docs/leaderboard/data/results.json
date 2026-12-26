@@ -434,6 +434,59 @@
         }
       },
       "notes": "Medium reasoning effort. GPT-6 Luna (xhigh) formatted 4,834 predictions. The other 1,030 were scored directly. Videos were sampled at 16 frames with separate audio for tasks requiring it."
+    },
+    {
+      "id": "gemini-4-neon-medium-2026-12-26",
+      "model_name": "Gemini-4-Neon (medium)",
+      "provider": "Google",
+      "model_id": "gemini-4-neon",
+      "model_release_date": "2026-11-18",
+      "model_release_source_url": "https://blog.google/intl/en-in/products/introducing-gemini-4-neon/",
+      "benchmark_version": "paper-2606.07643",
+      "source": {
+        "type": "maintainer",
+        "url": "https://github.com/FudanCVL/AVI-Bench"
+      },
+      "evaluation_date": "2026-12-26",
+      "coverage": {
+        "status": "full",
+        "tasks_completed": 14,
+        "tasks_total": 14,
+        "samples_completed": 5864,
+        "samples_total": 5864
+      },
+      "scores": {
+        "overall": 70.71,
+        "stages": {
+          "perception": 67.12,
+          "understanding": 72.63,
+          "reasoning": 80.94,
+          "sensation": 62.16
+        },
+        "taxonomy": {
+          "l1_task": 73.57,
+          "l2_modality": 70.6,
+          "l3_stage": 65.69,
+          "l4_domain": 57.84
+        },
+        "tasks": {
+          "amic": 46.24,
+          "vmic": 61.54,
+          "avl": 70.7,
+          "avm": 90.0,
+          "var": 78.58,
+          "avr": 80.92,
+          "avc": 58.39,
+          "avh": 90.0,
+          "vah": 90.4,
+          "avqa": 70.79,
+          "avlg": 72.59,
+          "asqa": 57.37,
+          "vsqa": 80.67,
+          "avsqa": 48.45
+        }
+      },
+      "notes": "Medium thinking level. GPT-6 Luna formatted 710 predictions at xhigh and 4,124 at medium. Videos were sampled at 16 frames with separate audio for tasks requiring it. All 5,864 samples were scored. One missing AVC prediction (00070) received the standard FENSE missing-prediction penalty."
     }
   ]
 }
