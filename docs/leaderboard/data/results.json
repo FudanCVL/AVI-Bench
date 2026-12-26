@@ -381,6 +381,59 @@
         "tasks": {}
       },
       "notes": "All 5,864 samples were scored; 24 missing or empty predictions were counted as incorrect."
+    },
+    {
+      "id": "gpt-6-3-astra-medium-2026-12-25",
+      "model_name": "GPT-6.3-Astra (medium)",
+      "provider": "OpenAI",
+      "model_id": "gpt-6.3-astra",
+      "model_release_date": "2026-12-11",
+      "model_release_source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "benchmark_version": "paper-2606.07643",
+      "source": {
+        "type": "maintainer",
+        "url": "https://github.com/FudanCVL/AVI-Bench"
+      },
+      "evaluation_date": "2026-12-25",
+      "coverage": {
+        "status": "full",
+        "tasks_completed": 14,
+        "tasks_total": 14,
+        "samples_completed": 5864,
+        "samples_total": 5864
+      },
+      "scores": {
+        "overall": 74.48,
+        "stages": {
+          "perception": 67.68,
+          "understanding": 75.67,
+          "reasoning": 86.06,
+          "sensation": 68.49
+        },
+        "taxonomy": {
+          "l1_task": 76.47,
+          "l2_modality": 75.56,
+          "l3_stage": 68.3,
+          "l4_domain": 61.64
+        },
+        "tasks": {
+          "amic": 47.25,
+          "vmic": 56.0,
+          "avl": 77.08,
+          "avm": 90.4,
+          "var": 85.37,
+          "avr": 82.01,
+          "avc": 59.64,
+          "avh": 91.6,
+          "vah": 91.6,
+          "avqa": 75.48,
+          "avlg": 85.54,
+          "asqa": 56.97,
+          "vsqa": 82.0,
+          "avsqa": 66.5
+        }
+      },
+      "notes": "Medium reasoning effort. GPT-6 Luna (xhigh) formatted 4,834 predictions. The other 1,030 were scored directly. Videos were sampled at 16 frames with separate audio for tasks requiring it."
     }
   ]
 }
