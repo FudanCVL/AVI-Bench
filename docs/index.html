@@ -1,26 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="title" content="AVI-Bench: Toward Human-like Audio-Visual Intelligence of Omni-MLLMs">
-  <meta name="description" content="AVI-Bench evaluates Omni-MLLMs on audio-visual perception, understanding, reasoning, and generalization.">
-  <meta name="keywords" content="audio-visual, omni-MLLM, multimodal benchmark, ICML 2026, AVI-Bench">
-  <meta name="author" content="Yaoting Wang">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="AVI-Bench: Toward Human-like Audio-Visual Intelligence of Omni-MLLMs">
-  <meta property="og:description" content="AVI-Bench evaluates Omni-MLLMs on audio-visual perception, understanding, reasoning, and generalization.">
-  <meta property="og:image" content="static/images/evolution.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AVI-Bench: Toward Human-like Audio-Visual Intelligence of Omni-MLLMs">
-  <meta name="twitter:image" content="static/images/evolution.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="citation_title" content="AVI-Bench: Toward Human-like Audio-Visual Intelligence of Omni-MLLMs">
   <meta name="citation_author" content="Wang, Yaoting">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="ICML 2026">
-  <meta name="theme-color" content="#f7faff">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
   <!-- AI-training opt-out: see DATA_USE_POLICY.md and robots.txt -->
   <meta name="robots" content="noai, noimageai, noml">
   <meta name="GPTBot" content="noai, noimageai">
@@ -30,205 +16,202 @@
   <meta name="Applebot-Extended" content="noai, noimageai">
   <meta name="CCBot" content="noai, noimageai">
   <link rel="license" href="https://github.com/FudanCVL/AVI-Bench/blob/main/DATA_USE_POLICY.md">
+<link rel="canonical" href="https://fudancvl.github.io/AVI-Bench/">
+<meta property="og:url" content="https://fudancvl.github.io/AVI-Bench/">
+<title>AVI-Bench · Audio-Visual Intelligence of Omni-MLLMs</title>
+<meta name="description" content="Explore AVI-Bench, an ICML 2026 benchmark of audio-visual perception, understanding, reasoning, and primitive sensation.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/files/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script><script defer src="field.js"></script><script defer src="hero.js"></script><script defer src="evolution.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AVI-Bench · ICML 2026">
+<meta property="og:description" content="Toward Human-like Audio-Visual Intelligence of Omni-MLLMs. Explore 14 tasks and 5,864 samples across familiar and unfamiliar domains.">
+<meta property="og:image" content="https://fudancvl.github.io/AVI-Bench/assets/cover.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AVI-Bench at ICML 2026. Three geometric shapes paired with their sound waves.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="research.css">
 
-  <title>AVI-Bench — Human-like Audio-Visual Intelligence</title>
-  <script src="static/js/theme.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/index.css?v=sidebar-prompt-20260924">
+
 </head>
-
 <body>
-  <div class="page-stars" aria-hidden="true">
-    <span class="page-star page-star--one"></span>
-    <span class="page-star page-star--two"></span>
-  </div>
-
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="./" aria-label="AVI-Bench home">
-        <span class="brand-mark" aria-hidden="true">AVI</span>
-        <span class="brand-text">
-          <strong>AVI-Bench</strong>
-          <span>Audio-Visual Intelligence Benchmark</span>
-        </span>
-      </a>
-      <div class="header-tools">
-        <span class="header-meta">ICML 2026 · Main Conference</span>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20.2 15.4A8.7 8.7 0 0 1 8.6 3.8 8.8 8.8 0 1 0 20.2 15.4Z"></path>
-          </svg>
-          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="page-layout">
-    <section class="hero shell" id="top" tabindex="-1" aria-labelledby="page-title">
-      <svg class="hero-waveform" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="hero-audio-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#2457c5" stop-opacity=".28"></stop>
-            <stop offset=".48" stop-color="#078fc5" stop-opacity=".95"></stop>
-            <stop offset="1" stop-color="#2457c5" stop-opacity=".35"></stop>
-          </linearGradient>
-          <linearGradient id="hero-visual-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#148d9d" stop-opacity=".28"></stop>
-            <stop offset=".52" stop-color="#7255ca" stop-opacity=".92"></stop>
-            <stop offset="1" stop-color="#148d9d" stop-opacity=".35"></stop>
-          </linearGradient>
-          <path id="hero-audio-wave-shape" d="M -40 238
-              C -14.67 122.81 10.67 18 36 18 C 61.33 18 86.67 122.81 112 238 C 137.33 353.19 162.67 458 188 458 C 213.33 458 238.67 353.19 264 238
-              C 289.33 122.81 314.67 18 340 18 C 365.33 18 390.67 122.81 416 238 C 441.33 353.19 466.67 458 492 458 C 517.33 458 542.67 353.19 568 238
-              C 593.33 122.81 618.67 18 644 18 C 669.33 18 694.67 122.81 720 238 C 745.33 353.19 770.67 458 796 458 C 821.33 458 846.67 353.19 872 238
-              C 897.33 122.81 922.67 18 948 18 C 973.33 18 998.67 122.81 1024 238 C 1049.33 353.19 1074.67 458 1100 458 C 1125.33 458 1150.67 353.19 1176 238
-              C 1201.33 122.81 1226.67 18 1252 18 C 1277.33 18 1302.67 122.81 1328 238 C 1353.33 353.19 1378.67 458 1404 458 C 1429.33 458 1454.67 353.19 1480 238"></path>
-          <path id="hero-visual-wave-shape" d="M -40 438
-              C -14.67 322.81 10.67 218 36 218 C 61.33 218 86.67 322.81 112 438 C 137.33 553.19 162.67 658 188 658 C 213.33 658 238.67 553.19 264 438
-              C 289.33 322.81 314.67 218 340 218 C 365.33 218 390.67 322.81 416 438 C 441.33 553.19 466.67 658 492 658 C 517.33 658 542.67 553.19 568 438
-              C 593.33 322.81 618.67 218 644 218 C 669.33 218 694.67 322.81 720 438 C 745.33 553.19 770.67 658 796 658 C 821.33 658 846.67 553.19 872 438
-              C 897.33 322.81 922.67 218 948 218 C 973.33 218 998.67 322.81 1024 438 C 1049.33 553.19 1074.67 658 1100 658 C 1125.33 658 1150.67 553.19 1176 438
-              C 1201.33 322.81 1226.67 218 1252 218 C 1277.33 218 1302.67 322.81 1328 438 C 1353.33 553.19 1378.67 658 1404 658 C 1429.33 658 1454.67 553.19 1480 438"></path>
-        </defs>
-        <g class="hero-wave-field" transform="translate(0 360) scale(1 .666667) translate(0 -360)">
-          <g class="hero-wave-track hero-wave-track--audio">
-            <use class="hero-wave-glow" href="#hero-audio-wave-shape" stroke="url(#hero-audio-gradient)"></use>
-            <use class="hero-wave-line" href="#hero-audio-wave-shape" stroke="url(#hero-audio-gradient)"></use>
-          </g>
-          <g class="hero-wave-track hero-wave-track--visual">
-            <use class="hero-wave-glow" href="#hero-visual-wave-shape" stroke="url(#hero-visual-gradient)"></use>
-            <use class="hero-wave-line" href="#hero-visual-wave-shape" stroke="url(#hero-visual-gradient)"></use>
-          </g>
-        </g>
-      </svg>
-      <h1 id="page-title" data-text="AVI-Bench">AVI-Bench</h1>
-      <p class="hero-paper-title">Toward Human-like Audio-Visual Intelligence of Omni-MLLMs</p>
-
-      <div class="author-block" aria-label="Authors and affiliations">
+<div class="paper-field" aria-hidden="true"><canvas id="field"></canvas></div>
+<header><div class="wrap bar">
+<a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true">AVI</span>AVI-Bench</a>
+<nav id="nav"><a href="#overview" class="current">Overview</a><a href="#leaderboard">Leaderboard</a><a href="#evolution">Evolution</a><a href="#framework">Framework</a><a href="#citation">Citation</a></nav>
+<a class="submit" href="https://github.com/FudanCVL/AVI-Bench/blob/main/docs/leaderboard/CONTRIBUTING.md">Submit results <i data-i="external"></i></a>
+<button class="icon menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button>
+</div></header>
+<main>
+<section id="overview"><div class="wrap hero">
+<div class="intro">
+<div class="venue"><i data-i="laurel"></i>ICML 2026<i data-i="laurel"></i><span>Main Conference</span></div>
+<h1 data-text="AVI-Bench">AVI-Bench</h1>
+<p class="subtitle">Toward Human-like Audio-Visual<br> Intelligence of Omni-MLLMs</p>
+<div class="actions">
+<a class="btn primary" href="https://arxiv.org/abs/2606.07643"><i data-i="paper"></i>Paper</a>
+<a class="btn" href="https://github.com/FudanCVL/AVI-Bench"><img alt="" src="assets/icons/github.svg">Code</a>
+<a class="btn" href="https://huggingface.co/datasets/FudanCVL/AVIBench"><img alt="" src="assets/icons/huggingface.svg">Dataset</a>
+</div>
+</div>
+<div class="art">
+<canvas aria-hidden="true" id="wave"></canvas>
+<svg aria-hidden="true" class="shapes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+<defs>
+<radialGradient id="ball" cx=".26" cy=".19" r=".87">
+<stop stop-color="#f0f6ff"/><stop offset=".19" stop-color="#aacbf6"/><stop offset=".42" stop-color="#588dda"/><stop offset=".66" stop-color="#2457c5"/><stop offset=".865" stop-color="#183d88"/><stop offset="1" stop-color="#6892d6"/></radialGradient>
+<radialGradient id="glow" cx=".48" cy=".47" r=".53"><stop offset=".84" stop-color="#e1efff" stop-opacity="0"/><stop offset="1" stop-color="#e7f3ff" stop-opacity=".55"/></radialGradient>
+<linearGradient id="top" x2=".75" y2="1"><stop stop-color="#ffe8d9"/><stop offset=".75" stop-color="#f39b84"/><stop offset="1" stop-color="#f8af9a"/></linearGradient>
+<linearGradient id="left" x2="1" y2="1"><stop stop-color="#ffbaa0"/><stop offset=".52" stop-color="#ec7460"/><stop offset="1" stop-color="#d54837"/></linearGradient>
+<linearGradient id="right" x1=".1" y1=".7" x2="1" y2=".58"><stop stop-color="#a73024"/><stop offset=".77" stop-color="#c94431"/><stop offset="1" stop-color="#ed7965"/></linearGradient>
+<linearGradient id="cone" x2="1" y2=".025"><stop stop-color="#f7d68c"/><stop offset=".26" stop-color="#fff1c1"/><stop offset=".52" stop-color="#f5c155"/><stop offset=".77" stop-color="#e7a124"/><stop offset="1" stop-color="#bd6910"/></linearGradient>
+<linearGradient id="light" x2=".05" y2="1"><stop stop-color="#fffbe9" stop-opacity=".66"/><stop offset=".53" stop-color="#f5b532" stop-opacity="0"/><stop offset="1" stop-color="#bd730e" stop-opacity=".4"/></linearGradient>
+<filter id="shadow" x="-100%" y="-500%" width="300%" height="1100%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="grain"><feTurbulence baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+<path id="p" d="M-2 -66Q0 -71 2 -66L57 36C73 78 -71 78 -57 36Z"/>
+<path id="cross" stroke-width="1.4" d="M-5 0H5M0 -5V5"/>
+</defs>
+<g stroke="#9d9da4" opacity=".52">
+<use href="#cross" x="56" y="86"/><use href="#cross" x="191" y="45"/><use href="#cross" x="427" y="64"/><use href="#cross" x="588" y="117"/>
+<use href="#cross" x="38" y="340"/><use href="#cross" x="246" y="370"/><use href="#cross" x="423" y="332"/><use href="#cross" x="590" y="375"/>
+<ellipse cx="316" cy="196" rx="278" ry="76" transform="rotate(-14 316 196)" stroke-dasharray="4 5" opacity=".7"/>
+<ellipse cx="313" cy="171" rx="245" ry="91" transform="rotate(11 313 171)" opacity=".34"/>
+</g>
+<g class="shadows" filter="url(#shadow)" opacity=".35"><ellipse fill="#c58a21" cx="133" cy="267" rx="49" ry="6"/><ellipse fill="#315a9f" cx="316" cy="226" rx="72" ry="9"/><ellipse fill="#c55845" cx="507" cy="260" rx="60" ry="7"/></g>
+<g stroke-dasharray="3 4" stroke-width="1.2">
+<path stroke="#cc860d" d="M134 195V310"/><path stroke="#2457c5" d="M313 160V278"/><path stroke="#cf4731" d="M508 192V302"/>
+</g>
+<g class="object cone" transform="translate(133 172) rotate(12)"><use href="#p" fill="url(#cone)"/><use href="#p" fill="url(#light)"/><use href="#p" filter="url(#grain)" opacity=".12" fill="#f2b13f"/></g>
+<g class="object sphere" transform="translate(313 114)"><circle r="81" fill="url(#ball)"/><circle r="81" fill="url(#glow)"/><circle r="80.9" filter="url(#grain)" opacity=".16" fill="#578ade"/></g>
+<g class="object cube" transform="translate(505 161) rotate(-12)" stroke-linejoin="round" stroke-width="2">
+<path fill="url(#top)" stroke="#f4a38a" d="M-71 -44L-3 -73Q1 -75 6 -73L70 -44L0 -12Z"/>
+<path fill="url(#left)" stroke="#eb7f68" d="M-71 -44L0 -13V74L-67 42Q-71 40 -71 34Z"/>
+<path fill="url(#right)" stroke="#c94b38" d="M0 -13L70 -44V36Q70 40 66 42L0 74Z"/>
+<path stroke="white" opacity=".5" d="M-70 -44L0 -13L70 -44M0 -13V73"/>
+<path fill="#e76c54" opacity=".1" filter="url(#grain)" d="M-71 -44L1 -74L70 -44V40L0 74L-71 40Z"/></g>
+<g fill="white" stroke-width="2"><circle cx="134" cy="310" r="4" stroke="#cc860d"/><circle cx="313" cy="278" r="4" stroke="#2457c5"/><circle cx="508" cy="302" r="4" stroke="#cf4731"/></g>
+</svg>
+<button id="motion" aria-label="Pause animation" title="Pause animation"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+</div>
+<div class="wrap"><div id="credits" aria-label="Authors and affiliations">
         <p class="authors">
-          <span class="author-line">
-            <a href="https://yaotingwangofficial.github.io" target="_blank" rel="noopener noreferrer">Yaoting Wang</a><sup>1</sup>,
-            Ziyi Zhang<sup>2</sup>, Wenming Tu<sup>3</sup>, Shaoxuan Xu<sup>4</sup>, Wenjie Du<sup>5</sup>,
-            Cheng Liang<sup>3</sup>, Weijun Wang<sup>6</sup>, Yuanchao Li<sup>7</sup>, Guangyao Li<sup>6</sup>
-          </span>
-          <span class="author-line">
-            Hao Fei<sup>8</sup>, Yuanchun Li<sup>6</sup>,
-            <a href="https://henghuiding.com" target="_blank" rel="noopener noreferrer">Henghui Ding</a><sup>1</sup><a class="author-email" href="mailto:henghui.ding@gmail.com" aria-label="Email Henghui Ding at henghui.ding@gmail.com" title="henghui.ding@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.2"></rect><path d="m2.5 4.5 5.5 4.2 5.5-4.2"></path></svg></a>, Yunxin Liu<sup>6</sup>
-          </span>
-        </p>
+<span><a href="https://yaotingwangofficial.github.io" target="_blank" rel="noopener noreferrer">Yaoting Wang</a><sup>1</sup>,</span>
+<span>Ziyi Zhang<sup>2</sup>,</span>
+<span>Wenming Tu<sup>3</sup>,</span>
+<span>Shaoxuan Xu<sup>4</sup>,</span>
+<span>Wenjie Du<sup>5</sup>,</span>
+<span>Cheng Liang<sup>3</sup>,</span>
+<span>Weijun Wang<sup>6</sup>,</span>
+<span>Yuanchao Li<sup>7</sup>,</span>
+<span>Guangyao Li<sup>6</sup>,</span>
+<span>Hao Fei<sup>8</sup>,</span>
+<span>Yuanchun Li<sup>6</sup>,</span>
+<span><a href="https://henghuiding.com" target="_blank" rel="noopener noreferrer">Henghui Ding</a><sup>1</sup><a class="author-email" href="mailto:henghui.ding@gmail.com" aria-label="Email Henghui Ding at henghui.ding@gmail.com" title="henghui.ding@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.2"></rect><path d="m2.5 4.5 5.5 4.2 5.5-4.2"></path></svg></a>,</span>
+<span>Yunxin Liu<sup>6</sup></span>
+</p>
         <p class="affiliations">
-          <span><sup>1</sup> Fudan University <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Fudan_University_Logo.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>2</sup> Huazhong University of Science and Technology <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/zh/a/ab/Huazhong_University_of_Science_%26_Technology_logo.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>3</sup> Shanghai Jiao Tong University <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/zh/d/d5/SJTU_emblem.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>4</sup> Renmin University of China <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/zh/1/11/Renmin_University_of_China_logo.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>5</sup> Nanyang Technological University <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/en/f/f8/Nanyang_Technological_University_coat_of_arms_vector.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>6</sup> Tsinghua University <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Tsinghua_University_Logo.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>7</sup> University of Edinburgh <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/zh/8/85/University_of_Edinburgh_Coat_of_Arm.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
-          <span><sup>8</sup> University of Oxford <img class="affiliation-logo" src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Oxford-University-Circlet.svg" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"></span>
+          <span><sup>1</sup> Fudan University <img class="affiliation-logo" src="assets/schools/fudan.svg" alt="" width="17" height="17"></span>
+          <span><sup>2</sup> Huazhong University of Science and Technology <img class="affiliation-logo" src="assets/schools/hust.svg" alt="" width="17" height="17"></span>
+          <span><sup>3</sup> Shanghai Jiao Tong University <img class="affiliation-logo" src="assets/schools/sjtu.svg" alt="" width="17" height="17"></span>
+          <span><sup>4</sup> Renmin University of China <img class="affiliation-logo" src="assets/schools/ruc.svg" alt="" width="17" height="17"></span>
+          <span><sup>5</sup> Nanyang Technological University <img class="affiliation-logo" src="assets/schools/ntu.svg" alt="" width="17" height="17"></span>
+          <span><sup>6</sup> Tsinghua University <img class="affiliation-logo" src="assets/schools/tsinghua.svg" alt="" width="17" height="17"></span>
+          <span><sup>7</sup> University of Edinburgh <img class="affiliation-logo" src="assets/schools/edinburgh.svg" alt="" width="17" height="17"></span>
+          <span><sup>8</sup> University of Oxford <img class="affiliation-logo" src="assets/schools/oxford.svg" alt="" width="17" height="17"></span>
         </p>
-      </div>
-
-      <div class="hero-actions">
-        <nav class="link-row" aria-label="Project links">
-          <a class="link-button" href="https://arxiv.org/abs/2606.07643" target="_blank" rel="noopener noreferrer"><img src="leaderboard/assets/icons/arxiv.svg" alt=""> Paper</a>
-          <a class="link-button" href="https://github.com/FudanCVL/AVI-Bench" target="_blank" rel="noopener noreferrer"><img src="leaderboard/assets/icons/github.svg" alt=""> Project</a>
-          <a class="link-button" href="https://huggingface.co/datasets/FudanCVL/AVIBench" target="_blank" rel="noopener noreferrer"><img src="leaderboard/assets/icons/huggingface.svg" alt=""> Dataset</a>
-          <a class="link-button" href="#leaderboard"><span class="link-symbol" aria-hidden="true">↕</span> Leaderboard</a>
-          <a class="link-button" href="https://github.com/FudanCVL/AVI-Bench/blob/main/docs/leaderboard/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span class="link-symbol" aria-hidden="true">＋</span> Submit results</a>
-        </nav>
-        <aside class="hero-qr" aria-label="WeChat group QR code">
-          <p class="hero-qr-title">WeChat group</p>
-          <div class="qr-placeholder" role="img" aria-label="QR code placeholder; image to be added">QR code<br>coming soon</div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section shell leaderboard-section" id="leaderboard" tabindex="-1" aria-labelledby="leaderboard-title">
-      <div class="section-heading leaderboard-heading">
-        <div>
-          <h2 id="leaderboard-title">Leaderboard</h2>
-        </div>
-        <span class="leaderboard-count" id="global-count" aria-live="polite">Loading results</span>
-      </div>
-
-      <section class="avi-index-trend" id="avi-index-trend" tabindex="-1" aria-labelledby="avi-index-trend-title">
-        <div class="trend-heading">
-          <h3 id="avi-index-trend-title">AVI-Index Progress</h3>
-          <p>Domain-Adaptive score · 0–100</p>
-        </div>
-        <p class="trend-status" id="avi-index-chart-status" role="status" aria-live="polite">Loading trend data…</p>
-        <div class="trend-content" id="avi-index-chart-content" hidden>
-          <div class="trend-legend" id="avi-index-chart-legend" aria-label="Model providers"></div>
-          <div class="trend-plot" id="avi-index-chart-plot">
-            <svg class="avi-index-chart" id="avi-index-chart" viewBox="0 0 960 360" role="img" aria-labelledby="avi-index-chart-title-svg avi-index-chart-desc">
-              <title id="avi-index-chart-title-svg">AVI-Index by model release date</title>
-              <desc id="avi-index-chart-desc">One line connects model Domain-Adaptive scores in release-date order. Each model is marked by its provider logo.</desc>
-            </svg>
-            <div class="trend-tooltip" id="avi-index-chart-tooltip" role="tooltip" hidden></div>
-          </div>
-          <p class="trend-caption" id="avi-index-chart-caption"></p>
-        </div>
-      </section>
-
-      <div class="score-section" aria-labelledby="stage-title">
-        <div class="table-heading">
-          <h3 id="stage-title">Cognition Stage Score</h3>
-          <span data-count-for="stage-table">Loading…</span>
-        </div>
-        <div class="table-frame">
-          <div class="table-scroll" tabindex="0" aria-label="Cognition stage scores table; scroll horizontally to view all columns">
-            <table id="stage-table">
-              <thead><tr></tr></thead>
-              <tbody><tr><td class="empty-cell" colspan="7">Loading results…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="score-section" aria-labelledby="taxonomy-title">
-        <div class="table-heading">
-          <h3 id="taxonomy-title">Adaptive Intelligence Score</h3>
-          <span data-count-for="taxonomy-table">Loading…</span>
-        </div>
-        <div class="table-frame">
-          <div class="table-scroll" tabindex="0" aria-label="Human-like audio-visual intelligence scores table; scroll horizontally to view all columns">
-            <table id="taxonomy-table">
-              <thead><tr></tr></thead>
-              <tbody><tr><td class="empty-cell" colspan="6">Loading results…</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <section class="evolution-section shell" id="evolution" tabindex="-1" aria-label="AVI-Bench robot evolution figure">
-      <img src="static/images/evolution.png" alt="Robot evolution from task-adaptive competence to domain-adaptive human-like audio-visual intelligence" loading="lazy" decoding="async">
-    </section>
-
-    <section class="section shell citation-section" id="citation" tabindex="-1" aria-labelledby="citation-title">
-      <div class="section-heading citation-heading">
-        <h2 id="citation-title">Citation</h2>
-      </div>
-      <div class="cite-shell">
-        <div class="citation-toolbar">
-          <span class="citation-copy-status" id="citation-copy-status" role="status" aria-live="polite"></span>
-          <button class="link-button citation-copy-button" id="copy-citation" type="button" aria-label="Copy BibTeX citation">
-            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-              <rect x="7" y="6" width="9" height="11" rx="1.5"></rect>
-              <path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"></path>
-            </svg>
-            Copy BibTeX
-          </button>
-        </div>
-        <div class="citation-code-scroll" role="region" tabindex="0" aria-label="BibTeX citation">
-          <pre id="citation-bibtex">@inproceedings{<span class="citation-key">wang2026avibench</span>,
+      </div></div>
+</section>
+<section id="leaderboard" class="wrap block">
+<div class="row boardheading">
+<div><h2>Leaderboard</h2><p class="meta"><span id="modelcount"></span><b>·</b>14 tasks<b>·</b>5,864 samples<b>·</b><span id="updated"></span></p></div>
+<div class="tools">
+<button class="btn" id="toggle-progress" aria-expanded="true" aria-controls="avi-index-trend"><i data-i="chart"></i><span>Hide chart</span></button>
+<button class="icon share" aria-label="Copy link to this view" title="Copy link to this view"><i data-i="link"></i></button>
+<button class="icon" data-dialog="metrics" aria-label="How scores work" title="How scores work"><i data-i="info"></i></button>
+<a class="icon" href="leaderboard/data/results.json" download="avi-bench-results.json" aria-label="Download all results as JSON" title="Download results (JSON)"><i data-i="download"></i></a>
+</div>
+</div>
+<figure id="avi-index-trend" aria-labelledby="progress-title">
+<div class="progress-head">
+<div class="progress-name">
+<h3 id="progress-title">Model progress</h3>
+<label class="metric-picker"><span id="metric-title">AVI-Index</span><i data-i="down"></i><select id="metric" aria-label="Chart metric"></select></label>
+</div>
+<p class="interaction-hint" id="progress-hint"><span>Click</span><span>Tap</span> a model icon in the chart to see details.</p>
+<div class="providers" role="group" aria-label="Highlight one or more providers"></div>
+</div>
+<div id="timeline">
+<svg aria-hidden="true" class="trend-lines"></svg>
+<div id="points" role="group" aria-describedby="progress-hint" aria-label="Scores in release order"></div>
+<div id="point-info" role="group" aria-label="Model details" hidden></div>
+</div>
+<figcaption>
+<div class="chart-actions"><label><input type="checkbox" id="record">Best so far</label>
+<button id="save-trend"><i data-i="download"></i> PNG</button></div>
+<span id="trend-count" aria-live="polite"></span></figcaption>
+</figure>
+<div class="row table-title" id="model-rankings"><h3>Model rankings</h3>
+<button id="compare" class="btn" data-dialog="comparison"><i data-i="compare"></i> Compare</button>
+<p class="interaction-hint" id="rankings-hint"><span>Click</span><span>Tap</span> a model row to see detailed scores.</p>
+<div class="switch" aria-label="Leaderboard view" role="group"><button aria-pressed="true" data-mode="stages" id="stage-title">Stage scores</button><button aria-pressed="false" data-mode="taxonomy" id="taxonomy-title">AVI taxonomy</button></div>
+</div>
+<div class="compact-sort"><label for="sort">Rank by</label><select id="sort"></select><button id="direction"></button></div>
+<div class="tablebox">
+<table aria-label="AVI-Bench model rankings" aria-describedby="rankings-hint"><thead></thead><tbody></tbody></table>
+</div>
+<div class="row hint"><span id="board-note"></span><button data-dialog="metrics">Scoring guide <i data-i="right"></i></button></div>
+<a id="highlight" href="#finding-section"></a>
+</section>
+<section id="evolution" class="wrap block" aria-labelledby="evolution-title">
+<div class="row">
+<h2 id="evolution-title">Evolution of <span>audio-visual</span> intelligence</h2>
+<div class="figure-tools">
+<a href="static/images/evolution.png" title="Open original figure" aria-label="Open original figure" target="_blank" rel="noopener">Original figure <i data-i="external"></i></a>
+<button class="icon" type="button" aria-label="Pause evolution" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+</div>
+<p class="interaction-hint" id="evolution-hint"><span>Click</span><span>Tap</span> a robot to learn about its level.</p>
+<ol class="evo-levels" aria-label="Four levels of the AVI taxonomy" aria-describedby="evolution-hint">
+<li>
+<canvas width="490" height="820" aria-hidden="true"></canvas>
+<h3><span>L1</span> Task-Adaptive</h3>
+<p>How well does the model perform across audio-visual tasks?</p>
+</li>
+<li>
+<canvas width="490" height="820" aria-hidden="true"></canvas>
+<h3><span>L2</span> Modality-Adaptive</h3>
+<p>Can it use audio and vision equally well?</p>
+</li>
+<li>
+<canvas width="490" height="820" aria-hidden="true"></canvas>
+<h3><span>L3</span> Stage-Adaptive</h3>
+<p>Is its reasoning grounded in what it perceives and understands?</p>
+</li>
+<li>
+<canvas width="490" height="820" aria-hidden="true"></canvas>
+<h3><span>L4</span> Domain-Adaptive</h3>
+<p>Can it generalize from familiar scenes to unfamiliar sights and sounds?</p>
+</li>
+</ol>
+<div id="level-detail" hidden></div>
+</section>
+<section id="framework" class="wrap block">
+<h2>Evaluation framework</h2>
+<p class="lead">Can models connect what they see with what they hear, even when familiar cues disappear?</p>
+<div id="stages"></div>
+<div class="insight" id="finding-section"><div><div class="eyebrow">Results across models</div>
+<h3>From reasoning to primitive sensation</h3>
+<p id="finding"></p>
+<p>PriSe uses synthetic sounds, shapes and motion to isolate simple changes in timing, colour or intensity. A preliminary check confirms that a model can hear or see the stimulus before its answer counts.</p>
+<button data-dialog="metrics">How AVI-Index accounts for this gap <i data-i="right"></i></button></div>
+<div><div class="legend"><button id="save-plot" aria-label="Save comparison as PNG" title="Save comparison as PNG"><i data-i="download"></i></button><span>Primitive Sensation</span><span>Reasoning</span></div><div id="plot"></div></div>
+</div></section>
+<section id="citation" class="tint"><div class="wrap block">
+<div class="row"><h2>Citation</h2><button class="btn" id="copy"><i data-i="copy"></i><span>Copy BibTeX</span></button></div>
+<pre id="bib">@inproceedings{wang2026avibench,
   title     = {AVI-Bench: Toward Human-like Audio-Visual Intelligence of Omni-MLLMs},
   author    = {Wang, Yaoting and Zhang, Ziyi and Tu, Wenming and Xu, Shaoxuan and
                Du, Wenjie and Liang, Cheng and Wang, Weijun and Li, Yuanchao and
@@ -237,41 +220,40 @@
   booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
   year      = {2026}
 }</pre>
-        </div>
-      </div>
-    </section>
+</div></section>
+</main>
+<aside class="side-rail" id="page-sidebar" aria-label="Page navigation" aria-hidden="true" inert>
+  <nav class="side-rail-nav" aria-label="Page sections">
+    <a href="#overview">Overview</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a class="subsection" href="#avi-index-trend">Model progress</a>
+    <a class="subsection" href="#model-rankings">Model rankings</a>
+    <a href="#evolution">Evolution</a>
+    <a href="#framework">Evaluation framework</a>
+    <a href="#citation">Citation</a>
+  </nav>
+</aside>
+<button class="side-rail-toggle" id="side-rail-toggle" type="button" aria-controls="page-sidebar" aria-expanded="false" aria-label="Open page contents">
+  <span aria-hidden="true">☰</span>
+  <span>Contents</span>
+</button>
+<button class="side-rail-backdrop" id="side-rail-backdrop" type="button" aria-label="Close page contents" hidden></button>
+<footer class="wrap row"><a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true">AVI</span>AVI-Bench</a>
+<a href="#credits">Authors &amp; affiliations</a><a href="https://github.com/FudanCVL/AVI-Bench/blob/main/DATA_USE_POLICY.md">Data use policy</a><a href="#overview">Back to top ↑</a></footer>
 
-    <aside class="side-rail" id="page-sidebar" aria-label="Page navigation" aria-hidden="false">
-      <nav class="side-rail-nav" aria-label="Page sections">
-        <a href="#stage-title">Cognition Stage Score</a>
-        <a href="#taxonomy-title">Adaptive Intelligence Score</a>
-        <a href="#evolution">AVI Definition</a>
-        <a href="#citation">Citation</a>
-      </nav>
-    </aside>
-  </main>
-
-  <button class="side-rail-toggle" id="side-rail-toggle" type="button" aria-controls="page-sidebar" aria-expanded="false" aria-label="Open page contents">
-    <span aria-hidden="true">☰</span>
-    <span>Contents</span>
-  </button>
-  <button class="side-rail-backdrop" id="side-rail-backdrop" type="button" aria-label="Close page contents" hidden></button>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>AVI-Bench · FudanCVL</span>
-      <nav aria-label="Footer links">
-        <a href="https://arxiv.org/abs/2606.07643" target="_blank" rel="noopener noreferrer">Paper</a>
-        <a href="https://github.com/FudanCVL/AVI-Bench" target="_blank" rel="noopener noreferrer">Project</a>
-        <a href="https://huggingface.co/datasets/FudanCVL/AVIBench" target="_blank" rel="noopener noreferrer">Dataset</a>
-      </nav>
-    </div>
-  </footer>
-
-  <noscript><div class="noscript-note">Enable JavaScript to view the interactive leaderboard and AVI-Index chart.</div></noscript>
-  <script src="static/js/avi-index-chart.js?v=xiaomi-logo-20260928" defer></script>
-  <script src="static/js/leaderboard.js?v=xiaomi-logo-20260928" defer></script>
-  <script src="static/js/sidebar.js" defer></script>
-  <script src="static/js/citation.js" defer></script>
-</body>
-</html>
+<dialog id="metrics"><div class="row"><h2>How scores work</h2><button class="icon" aria-label="Close" data-close><i data-i="close"></i></button></div>
+<p>Higher scores are better. Each task uses its own metric, from localization overlap to caption quality.</p>
+<dl>
+<dt>Overall</dt><dd>The unweighted mean of Perception, Understanding, Reasoning and Primitive Sensation (PriSe).</dd>
+<dt>L1 · Task-adaptive</dt><dd>Combines performance across the three familiar stages of perception, understanding and reasoning.</dd>
+<dt>L2 · Modality-adaptive</dt><dd>Accounts for imbalances between audio-dominant and visual-dominant tasks.</dd>
+<dt>L3 · Stage-adaptive</dt><dd>Penalizes reasoning that outpaces its perceptual and conceptual prerequisites.</dd>
+<dt>L4 · Domain-adaptive (AVI-Index)</dt><dd>The harmonic mean of L3 and modality-balanced PriSe performance. A model needs to perform well in both familiar and unfamiliar domains to score highly.</dd>
+</dl><a class="btn primary" href="https://arxiv.org/abs/2606.07643">Read the paper <i data-i="external"></i></a></dialog>
+<dialog id="comparison" aria-labelledby="comparison-title">
+<div class="row"><h2 id="comparison-title">Compare models</h2><button class="icon" aria-label="Close" data-close><i data-i="close"></i></button></div>
+<div id="choices"></div><div id="scores"></div>
+<div class="row"><span>Bold marks the highest score in each row.</span><button class="btn share"><i data-i="link"></i> Copy link</button></div>
+</dialog>
+<div id="notice" role="status"></div>
+</body></html>
