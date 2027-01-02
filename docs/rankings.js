@@ -9,8 +9,8 @@ const all=window.AVI_RESULTS.entries.map(e=>({...e,values:{overall:e.scores.over
 .sort((a,b)=>b.values.overall-a.values.overall);
 const titles={overall:'Overall',l4_domain:'AVI-Index',perception:'Perception',understanding:'Understanding',reasoning:'Reasoning',sensation:'PriSe',l1_task:'L1 · Task',l2_modality:'L2 · Modality',l3_stage:'L3 · Stage'};
 const columns={stages:Object.keys(titles).slice(0,6),taxonomy:['overall','l1_task','l2_modality','l3_stage','l4_domain']};
-const logos={Google:'google.svg',OpenAI:'openai.svg',Xiaomi:'xiaomi.svg',Qwen:'qwen.jpg',Baichuan:'baichuan.png'};
-const logo=p=>!Object.hasOwn(logos,p)?'':`<img class="logo" src="leaderboard/assets/logos/${logos[p]}" alt="${p}">`;
+const logos={Google:'google.svg',OpenAI:'openai.svg',Xiaomi:'xiaomi.svg',Qwen:'qwen.webp',Baichuan:'baichuan.webp'};
+const logo=p=>!Object.hasOwn(logos,p)?'':`<img class="logo" src="${logos[p].endsWith('.webp')?'assets/web':'leaderboard/assets/logos'}/${logos[p]}" alt="${p}">`;
 const fixed=n=>n.toFixed(2);
 const newest=all.map(m=>m.evaluation_date).filter(Boolean).sort().pop();
 $('#updated').textContent='Updated '+new Date(newest+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});

@@ -19,7 +19,7 @@
   // Canvas coordinates share the SVG's horizontal axis and baseline.
   const bell = (x, center, radius) => Math.exp(-(((x - center) / radius) ** 2));
   const samples = [];
-  for (let x = -108; x <= 748; x += 2.5) {
+  for (let x = -108; x <= 748; x += 5) {
     samples.push({
       x,
       cone: 41 * bell(x, 118, 92),
@@ -86,7 +86,7 @@
     }
 
     ctx.beginPath();
-    for (let j = 0; j < samples.length; j += 2) {
+    for (let j = 0; j < samples.length; j++) {
       const {x, bar} = samples[j];
       const h = bar * samples[j].amplitude * (.26 + .74 * Math.sin(3.55 * x + Math.cos(x * .103 - phase) - phase) ** 2);
       ctx.moveTo(x, -h);
@@ -110,7 +110,7 @@
   function animate(now) {
     if (last === null) last = now;
     const delta = now - last;
-    if (delta >= 1000 / (visible || field.active() ? 60 : 24) - 1) {
+    if (delta >= 1000 / (field.active() ? 60 : visible ? 30 : 12) - 1) {
       last = now;
       time += Math.min(delta, 80) / 1000;
       field.draw(time);

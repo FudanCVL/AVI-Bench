@@ -240,8 +240,8 @@
   new IntersectionObserver(([entry],watch)=>{
     if(entry.isIntersecting){
       watch.disconnect();
-      art.src='static/images/evolution.png';
+      art.src='assets/web/evolution.webp';
     }
-  },{rootMargin:'800px'}).observe(root);
+  },{rootMargin:'240px'}).observe(root);
   update();
 })();

@@ -63,7 +63,7 @@ async function loadResults() {
   for (const name of ['rankings', 'progress', 'research', 'sidebar']) {
     const script = document.createElement('script');
     script.async = false;
-    script.src = name + '.js';
+    script.src = name + '.js?v=2';
     script.onerror = reportError;
     document.head.append(script);
   }

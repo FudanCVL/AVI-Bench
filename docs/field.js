@@ -109,7 +109,7 @@ function createPageField(hero, objects, beat, getTime) {
 
   function draw(t) {
     const dt=last<0?0:Math.min(.08,t-last);
-    if(last>=0 && !active() && dt<1/30-.001) return;
+    if(last>=0 && !active() && dt<1/15-.001) return;
     last=t;
     // Exact damped spring step for a constant target over this frame.
     const decay=Math.exp(-18*dt), c=decay*Math.cos(26*dt), s=decay*Math.sin(26*dt)/26;
